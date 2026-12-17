@@ -9,8 +9,7 @@ export RainGauge
 """Measures convective and large-scale rain and snow across time at
 one given location with linear interpolation from model grids onto
 `lond`, `latd`. Precipitation types that the model does not define
-(e.g. convective snow with older SpeedyWeather versions, or any
-precipitation in a dry model) are measured as zero. Fields are
+(e.g. any precipitation in a dry model) are measured as zero. Fields are
 $(TYPEDFIELDS)"""
 @kwdef mutable struct RainGauge{NF, Interpolator} <: SpeedyWeather.AbstractCallback
 
@@ -37,16 +36,16 @@ $(TYPEDFIELDS)"""
     """Spacing between time steps."""
     Δt::Dates.Second = DEFAULT_ΔT
 
-    """Accumulated large-scale rain [mm] in the simulation at the beginning of rain gauge measurements."""
+    """Accumulated large-scale rain [mm] before the first measurement, 0 unless shifted by `skip!`."""
     accumulated_rain_large_scale_start::NF = 0
 
-    """Accumulated convective rain [mm] in the simulation at the beginning of rain gauge measurements."""
+    """Accumulated convective rain [mm] before the first measurement, 0 unless shifted by `skip!`."""
     accumulated_rain_convection_start::NF = 0
 
-    """Accumulated large-scale snow [mm] in the simulation at the beginning of rain gauge measurements."""
+    """Accumulated large-scale snow [mm] before the first measurement, 0 unless shifted by `skip!`."""
     accumulated_snow_large_scale_start::NF = 0
 
-    """Accumulated convective snow [mm] in the simulation at the beginning of rain gauge measurements."""
+    """Accumulated convective snow [mm] before the first measurement, 0 unless shifted by `skip!`."""
     accumulated_snow_convection_start::NF = 0
 
     """Accumulated large-scale rain [mm]."""
@@ -131,14 +130,18 @@ function reset!(gauge::RainGauge)
     fill!(gauge.accumulated_rain_large_scale, 0)
     fill!(gauge.accumulated_snow_large_scale, 0)
     fill!(gauge.accumulated_snow_convection, 0)
+    gauge.accumulated_rain_large_scale_start = 0
+    gauge.accumulated_rain_convection_start = 0
+    gauge.accumulated_snow_large_scale_start = 0
+    gauge.accumulated_snow_convection_start = 0
     return gauge
 end
 
 """$(TYPEDSIGNATURES)
-Interpolate the accumulated precipitation variable `name` (e.g. `:rain_large_scale`)
+Interpolate the precipitation rate `name` [m/s] (e.g. `:rain_rate_large_scale`)
 from `vars.parameterizations` onto the location of `gauge`. Returns 0 if the model
-does not define that variable, e.g. a dry model without large-scale condensation,
-or a SpeedyWeather version that does not diagnose convective snow yet."""
+does not define that variable, e.g. a dry model without large-scale condensation
+or convection."""
 function measure(gauge::RainGauge{NF}, vars::SpeedyWeather.Variables, name::Symbol) where NF
     haskey(vars.parameterizations, name) || return zero(NF)
     precip = zeros(NF, 1)   # interpolate! requires a vector
@@ -157,12 +160,6 @@ function reset!(
     reset!(gauge)
     gauge.tstart = vars.prognostic.clock.time
     gauge.Δt = vars.prognostic.clock.Δt
-
-    gauge.accumulated_rain_large_scale_start = measure(gauge, vars, :rain_large_scale)
-    gauge.accumulated_rain_convection_start = measure(gauge, vars, :rain_convection)
-    gauge.accumulated_snow_large_scale_start = measure(gauge, vars, :snow_large_scale)
-    gauge.accumulated_snow_convection_start = measure(gauge, vars, :snow_convection)
-
     return nothing
 end
 
@@ -217,8 +214,8 @@ end
 
 """$(TYPEDSIGNATURES)
 Callback definition for `gauge::RainGauge` from `RainMaker.jl`.
-Interpolates large-scale and convective rain and snow
-to the gauge's storage vectors and converts units from m to mm. Stops measuring if the
+Interpolates large-scale and convective rain and snow rates [m/s]
+onto the gauge location and accumulates them over the time step, converting from m to mm. Stops measuring if the
 `max_measurements` are reached which is printed only once as info."""
 function SpeedyWeather.callback!(
     gauge::RainGauge,
@@ -231,17 +228,20 @@ function SpeedyWeather.callback!(
     gauge.measurement_counter > gauge.max_measurements && return nothing
     i = gauge.measurement_counter
 
+    # the gauge accumulates precipitation rates [m/s] itself, as SpeedyWeather's accumulated
+    # precipitation in `vars.output` is reset by the output writer after every output
+    Δt = SpeedyWeather.clock_increment(model.time_stepping, vars.prognostic.clock)  # [s] of this time step
     m2mm = 1000     # model uses meters internally, convert to mm
 
-    # rain gauge measurements are relative to amount of precipitation at initial conditions
-    gauge.accumulated_rain_large_scale[i] =
-        (measure(gauge, vars, :rain_large_scale) - gauge.accumulated_rain_large_scale_start)*m2mm
-    gauge.accumulated_rain_convection[i] =
-        (measure(gauge, vars, :rain_convection) - gauge.accumulated_rain_convection_start)*m2mm
-    gauge.accumulated_snow_large_scale[i] =
-        (measure(gauge, vars, :snow_large_scale) - gauge.accumulated_snow_large_scale_start)*m2mm
-    gauge.accumulated_snow_convection[i] =
-        (measure(gauge, vars, :snow_convection) - gauge.accumulated_snow_convection_start)*m2mm
+    for (accumulated, rate) in (
+            (gauge.accumulated_rain_large_scale, :rain_rate_large_scale),
+            (gauge.accumulated_rain_convection, :rain_rate_convection),
+            (gauge.accumulated_snow_large_scale, :snow_rate_large_scale),
+            (gauge.accumulated_snow_convection, :snow_rate_convection),
+        )
+        previous = i == 1 ? zero(eltype(accumulated)) : accumulated[i-1]
+        accumulated[i] = previous + measure(gauge, vars, rate) * Δt * m2mm
+    end
 
     # print info that max time steps is reached only once
     if gauge.measurement_counter == gauge.max_measurements

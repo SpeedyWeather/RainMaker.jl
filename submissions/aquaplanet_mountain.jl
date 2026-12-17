@@ -7,7 +7,7 @@ spectral_grid = SpectralGrid(truncation=32, nlayers=10)
 model = PrimitiveWetModel(spectral_grid)
 
 # Set up aqauaplanet but add large mountain in "North Sea" after initialization!
-ocean = AquaPlanet(spectral_grid, temp_equator=302, temp_poles=300)
+ocean = AquaPlanet(spectral_grid, temperature_equator=302, temperature_poles=300)
 land_sea_mask = AquaPlanetMask(spectral_grid)
 model = PrimitiveWetModel(spectral_grid; ocean, land_sea_mask)
 

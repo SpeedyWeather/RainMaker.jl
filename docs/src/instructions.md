@@ -106,7 +106,10 @@ time_stepping = Leapfrog(spectral_grid, Δt_at_T32=Minute(20))
 ```
 
 where the argument `Δt_at_T32` determines the timestep `Δt` (write `\Delta` then hit tab) relative to a truncation of
-32 (called T31, resolving wavenumbers 0 to 31), the actual time step is then in `Δt` (in seconds) and `Δt_millisec`, scaled linearly from T32 to whatever resolution you chose.
+32 (called T32, resolving wavenumbers 0 to 31), the actual time step is then in `Δt` (in seconds) and `Δt_millisec`, scaled linearly from T32 to whatever resolution you chose.
+Note that in SpeedyWeather the truncation and with it the T-notation is 1-based:
+T32 (`truncation=32`) resolves the wavenumbers 0 to 31, what is called T31
+in other models that count the truncation 0-based.
 You can provide any `Second`, `Minute`, `Hour` (but note that there is a stability limit above which your simulation quickly blows up).
 But do not forget to also pass this component to the model constructor, i.e.
 
@@ -119,7 +122,7 @@ where `; time_stepping` matches a keyword argument `time_stepping` with the vari
 to `, time_stepping=time_stepping`.
 
 
-- How large a time step can you choose for a T31 resolution (`truncation=32`)?
+- How large a time step can you choose for a T32 resolution (`truncation=32`)?
 - How does the speed or simulation time change with a changed time step?
 
 Bonus question
@@ -260,12 +263,18 @@ simulation = initialize!(model)
 set!(model, land_sea_mask=0)    # all ocean!
 set!(simulation, sea_surface_temperature=(λ, φ) -> (30 < φ < 60) && (270 < λ < 360) ? 2 : 0, add=true)
 
-sst = simulation.variables.prognostic.ocean.sea_surface_temperature
+sst = get_step(simulation.variables.prognostic.ocean.sea_surface_temperature)
 heatmap(sst, title="SST with +2K in North Atlantic")
 save("sst_2K.png", ans) # hide
 nothing # hide
 ```
 ![SST +2K](sst_2K.png)
+
+Prognostic variables in SpeedyWeather have an additional step dimension
+for the time stepping (e.g. the two steps of the Leapfrog scheme),
+`get_step` selects the latest step and removes that dimension, see
+[Step dimension](https://speedyweather.github.io/SpeedyWeatherDocumentation/dev/variables/#Step-dimension)
+in the SpeedyWeather documentation for more information.
 
 and similar for the `land_surface_temperature` in which case you would need to
 set the land-sea mask to 1 though, otherwise, while the land surface temperature is defined,

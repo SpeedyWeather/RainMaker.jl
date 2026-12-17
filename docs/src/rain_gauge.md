@@ -202,11 +202,16 @@ place from day 0 to day 10 without actually erasing any data.
 
 ## Visualising accumulated rainfall globally
 
-SpeedyWeather simulations diagnose the _accumulated_ rainfall internally.
-Which is actually what a `RainGauge` reads out on every time step at
-the specified location (but see details in [Discarding spin-up](@ref)).
-This means you can also visualise a map of the accumulated rainfall since the
-beginning of the simulation to better understand regional rainfall patterns.
+SpeedyWeather's parameterizations diagnose precipitation _rates_ [m/s] in
+`simulation.variables.parameterizations`, e.g. `rain_rate_large_scale`.
+A `RainGauge` reads these out on every time step at the specified location
+and accumulates them itself. SpeedyWeather also accumulates these rates
+globally (via `model.diagnostics`) into `simulation.variables.output`, but
+note that this accumulation is reset to zero every time output is written,
+so with `output=true` it is the precipitation since the last output and
+without output it is since the simulation was initialized.
+This means you can also visualise a map of the accumulated rainfall
+to better understand regional rainfall patterns.
 SpeedyWeather uses largely SI units internally, but `RainGauge` converts
 meters to millimeters because that is the more common unit for rainfall.
 If we read out SpeedyWeather's fields manually we therefore have to do
@@ -216,7 +221,7 @@ convective rain and snow which we can calculate and visualise like this
 ```@example rain_gauge
 # (; a, b) = struct unpacks the fields a, b in struct identified by name, equivalent to
 # a = struct.a and b = struct.b
-(; rain_large_scale, rain_convection, snow_large_scale, snow_convection) = simulation.variables.parameterizations
+(; rain_large_scale, rain_convection, snow_large_scale, snow_convection) = simulation.variables.output
 total_precipitation = rain_large_scale + rain_convection + snow_large_scale + snow_convection
 total_precipitation *= 1000    # convert m to mm
 
@@ -229,13 +234,13 @@ nothing # hide
 
 You can also visualise these fields individually. The accumulation starts when
 the model is initialized with `simulation = initialize!(model)` which constructs
-variables, initialized with zeros, too. This means the accumulation will
+variables, initialized with zeros, too. Without output, the accumulation will
 continue across several `run!` calls unless you manually set it back via
 ```@example rain_gauge
-simulation.variables.parameterizations.rain_large_scale .= 0
-simulation.variables.parameterizations.rain_convection .= 0
-simulation.variables.parameterizations.snow_large_scale .= 0
-simulation.variables.parameterizations.snow_convection .= 0
+simulation.variables.output.rain_large_scale .= 0
+simulation.variables.output.rain_convection .= 0
+simulation.variables.output.snow_large_scale .= 0
+simulation.variables.output.snow_convection .= 0
 nothing # hide
 ```
 The `.` here is important to specify the broadcasting of the scalar `0` on the right

@@ -32,8 +32,8 @@ function max_precipitation(parameters::NamedTuple)
     # Define AquaPlanet ocean, for idealised sea surface temperatures
     # but don't change land-sea mask = retain real ocean basins
     ocean = AquaPlanet(spectral_grid,
-                temp_equator=parameters.temperature_equator,
-                temp_poles=parameters.temperature_pole)
+                temperature_equator=parameters.temperature_equator,
+                temperature_poles=parameters.temperature_pole)
 
     land_temperature = ConstantLandTemperature(spectral_grid)
     land = LandModel(spectral_grid; temperature=land_temperature)

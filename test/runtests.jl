@@ -32,6 +32,20 @@ using Test
             maximum(rain_gauge.accumulated_snow_large_scale) +
             maximum(rain_gauge.accumulated_snow_convection)
 
+        # gauge accumulates the same as SpeedyWeather's own accumulation in vars.output
+        # (never reset without output), interpolated onto the gauge location
+        for (vector, name) in (
+                (rain_gauge.accumulated_rain_large_scale, :rain_large_scale),
+                (rain_gauge.accumulated_rain_convection, :rain_convection),
+                (rain_gauge.accumulated_snow_large_scale, :snow_large_scale),
+                (rain_gauge.accumulated_snow_convection, :snow_convection),
+            )
+            accumulated = zeros(spectral_grid.NF, 1)
+            RingGrids.interpolate!(accumulated, simulation.variables.output[name], rain_gauge.interpolator)
+            @test vector[i] ≈ 1000 * accumulated[1] rtol = 1e-3 atol = 1e-4
+        end
+        @test maximum_precipitation(rain_gauge) > 0
+
         # clock information picked up from the simulation
         @test rain_gauge.Δt == Second(model.time_stepping.Δt_millisec)
 
