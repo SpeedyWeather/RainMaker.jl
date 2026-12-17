@@ -227,8 +227,9 @@ and for land
 model.land
 ```
 
-while you can use `set!(simulation, sea_surface_temperature=...)` to tweak the
-sea surface temperature (and similar for `land_surface_temperature`. both in Kelvin)
+while you can use `set!(simulation, sea_surface_temperature=..., namespace=:ocean)` to tweak the
+sea surface temperature (and similar `set!(simulation, soil_temperature=..., namespace=:land)`
+for the land, both in Kelvin)
 as long as the `model.ocean` and `model.land` are set to seasonally changing
 your efforts will be quickly overwritten in the next time step as the "ocean model"
 and the "land model" component of SpeedyWeather evolve following the seasonal cycle.
@@ -261,7 +262,7 @@ we could add a 2K in the "North Atlantic" with
 ```@example instructions
 simulation = initialize!(model)
 set!(model, land_sea_mask=0)    # all ocean!
-set!(simulation, sea_surface_temperature=(λ, φ) -> (30 < φ < 60) && (270 < λ < 360) ? 2 : 0, add=true)
+set!(simulation, sea_surface_temperature=(λ, φ) -> (30 < φ < 60) && (270 < λ < 360) ? 2 : 0, add=true, namespace=:ocean)
 
 sst = get_step(simulation.variables.prognostic.ocean.sea_surface_temperature)
 heatmap(sst, title="SST with +2K in North Atlantic")
@@ -276,7 +277,7 @@ for the time stepping (e.g. the two steps of the Leapfrog scheme),
 [Step dimension](https://speedyweather.github.io/SpeedyWeatherDocumentation/dev/variables/#Step-dimension)
 in the SpeedyWeather documentation for more information.
 
-and similar for the `land_surface_temperature` in which case you would need to
+and similar for the `soil_temperature` (with `namespace=:land`) in which case you would need to
 set the land-sea mask to 1 though, otherwise, while the land surface temperature is defined,
 there is not any land!
 
