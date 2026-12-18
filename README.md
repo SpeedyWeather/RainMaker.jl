@@ -46,7 +46,7 @@ which will produce a [Makie.jl](https://github.com/MakieOrg/Makie.jl) plot
 
 In 2018 Cape Town came close to "Day Zero", the day the city's taps would have run dry.
 The RainMaker challenge starts a SpeedyWeather simulation on 1 January, in Cape Town's dry season,
-and measures precipitation in Cape Town (33.92˚S, 18.42˚E) over 20 days (the first 5 days are spin-up).
+and measures precipitation in Cape Town (33.92˚S, 18.42˚E) over 30 days (the first 5 days are spin-up).
 Read the [instructions](https://speedyweather.github.io/RainMaker.jl/dev/instructions/) for
 how the [20 parameters](https://speedyweather.github.io/RainMaker.jl/dev/parameters/) may affect precipitation
 and try them out with

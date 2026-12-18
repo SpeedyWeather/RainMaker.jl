@@ -11,7 +11,7 @@ Southern Ocean, while the summer is dry and windy.
 The RainMaker challenge starts a [SpeedyWeather.jl](https://github.com/SpeedyWeather/SpeedyWeather.jl)
 simulation on 1 January, in the middle of the dry season, and measures
 the precipitation (rain and snow) that falls in Cape Town (33.92˚S, 18.42˚E)
-over 20 days, of which the first 5 days are discarded as spin-up.
+over 30 days, of which the first 5 days are discarded as spin-up.
 Your task is to make it rain as much as possible in Cape Town
 by changing up to 20 parameters of the model's physics, see [Parameters](@ref).
 Everything else (resolution, location, start date, period) is fixed.
@@ -37,7 +37,7 @@ create the model and rain gauge yourself with [`rainmaker_model`](@ref)
 ```julia
 model, rain_gauge = rainmaker_model(parameters)
 simulation = initialize!(model)
-run!(simulation, period = Day(20))
+run!(simulation, period = Day(30))
 ```
 
 and follow [Visualising accumulated rainfall globally](@ref).

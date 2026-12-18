@@ -29,7 +29,7 @@ const LOCATION = (lond = 18.42, latd = -33.92, name = "Cape Town, South Africa")
 const RESOLUTION = (truncation = 32, nlayers = 8)
 
 """Simulation period of the RainMaker challenge, including the spin-up `SKIP_START`."""
-const PERIOD = Day(20)
+const PERIOD = Day(30)
 
 """Spin-up period at the start of the simulation that is not counted towards precipitation."""
 const SKIP_START = Day(5)
