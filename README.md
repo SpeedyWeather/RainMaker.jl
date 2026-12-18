@@ -82,8 +82,10 @@ in the Julia REPL simply do
 ```julia
 julia> ] add SpeedyWeather, RainMaker
 ```
-where `]` opens the package manager (the prompt changes to `(@v1.11) pkg>`).
+where `]` opens the package manager (the prompt changes to `(@v1.12) pkg>`).
 Alternatively, you can do `using Pkg; Pkg.add(["SpeedyWeather", "RainMaker"])`
 to import the package manager `Pkg` and then to add the `RainMaker` and `SpeedyWeather` package.
 You can install just RainMaker and SpeedyWeather will be installed automatically,
 but in most cases you need SpeedyWeather explicitly anyway.
+RainMaker.jl v0.3 is compatible with SpeedyWeather.jl v0.26, for older versions of
+SpeedyWeather use RainMaker.jl v0.2 (SpeedyWeather v0.16).

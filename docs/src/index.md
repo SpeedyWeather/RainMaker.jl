@@ -37,7 +37,7 @@ julia> ] add RainMaker
 ```
 
 Where `]` opens Julia's package manager [Pkg.jl](https://pkgdocs.julialang.org/v1/)
-which changes the prompt to `(@v1.11) pkg>`, exit the package manager with backspace.
+which changes the prompt to `(@v1.12) pkg>`, exit the package manager with backspace.
 Pkg.jl is also a package itself, so you can alternatively do
 
 ```julia
