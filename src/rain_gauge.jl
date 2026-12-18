@@ -272,7 +272,7 @@ function plot(
 
     fig = Figure(size=(800, 400))
     ax1 = Axis(fig[1,1],
-        title="Precipitation at $(gauge.latd)˚N, $(gauge.lond)˚E",
+        title="Precipitation at $(format_location(gauge.lond, gauge.latd))",
         titlealign=:left,
         ylabel="Accumulated [mm]")
 
@@ -313,7 +313,7 @@ function plot(
         vlines!(ax1, Second(skip).value/3600/24, linestyle=:dash, color=:black, label="First $skip skipped")
     end
 
-    axislegend(ax1, position=:lt, labelsize=10)
+    axislegend(ax1, position=:lt, labelsize=8, patchsize=(10, 8), rowgap=0, padding=(4, 4, 2, 2), framevisible=false, backgroundcolor=(:white, 0.7))
 
     # PRECIPITATION RATE
     # use every s-th value to reduce number of bars
@@ -339,4 +339,14 @@ function plot(
         stack=vcat(fill(1, n), fill(2, n), fill(3, n), fill(4, n)); color, alpha=0.8)
 
     return fig
+end
+
+"""$(TYPEDSIGNATURES)
+Format longitude `lond` and latitude `latd` as e.g. "33.92˚S, 18.42˚E",
+with longitudes wrapped into -180˚ to 180˚E so that negative ones read ˚W."""
+function format_location(lond::Real, latd::Real)
+    lon = mod(lond + 180, 360) - 180
+    lat_str = @sprintf("%.2f˚%s", abs(latd), latd >= 0 ? "N" : "S")
+    lon_str = @sprintf("%.2f˚%s", abs(lon), lon >= 0 ? "E" : "W")
+    return "$lat_str, $lon_str"
 end

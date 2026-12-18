@@ -96,6 +96,12 @@ using Test
         @test rain_gauge.measurement_counter > 0
         @test maximum_precipitation(rain_gauge) == 0
     end
+    @testset "Location format" begin
+        @test RainMaker.format_location(18.42, -33.92) == "33.92˚S, 18.42˚E"
+        @test RainMaker.format_location(358.75, 51.75) == "51.75˚N, 1.25˚W"
+        @test RainMaker.format_location(-80, 40.45) == "40.45˚N, 80.00˚W"
+    end
+
     @testset "RainMaker challenge parameters" begin
         # defaults filled in, provided values kept
         p = RainMaker.all_parameters((co2 = 500,))
