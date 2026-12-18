@@ -28,11 +28,8 @@ const LOCATION = (lond = 18.42, latd = -33.92, name = "Cape Town, South Africa")
 """Resolution of the RainMaker challenge, passed on to `SpectralGrid`."""
 const RESOLUTION = (truncation = 32, nlayers = 8)
 
-"""Simulation period of the RainMaker challenge, including the spin-up `SKIP_START`."""
+"""Simulation period of the RainMaker challenge."""
 const PERIOD = Day(30)
-
-"""Spin-up period at the start of the simulation that is not counted towards precipitation."""
-const SKIP_START = Day(5)
 
 """The tunable parameters of the RainMaker challenge, see [`Parameter`](@ref).
 Every other aspect of the model setup is fixed."""

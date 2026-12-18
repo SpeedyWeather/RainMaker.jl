@@ -20,7 +20,6 @@ end
 
 # READ ALL SUBMISSIONS
 submissions = sort(filter(x -> endswith(x, ".jl"), readdir(joinpath(@__DIR__, "../submissions"))))
-const SKIP_START = RainMaker.SKIP_START
 
 # RUN SUBMISSIONS
 function run_submission(name::String, path::String)
@@ -33,9 +32,7 @@ function run_submission(name::String, path::String)
     RainMaker.all_parameters(parameters)    # check names and ranges before running
 
     rain_gauge = run_challenge(parameters)
-    RainMaker.skip!(rain_gauge, SKIP_START)  # discard spin-up
-
-    save(joinpath(@__DIR__, "src", "submission_$name.png"), RainMaker.plot(rain_gauge, skip = SKIP_START))
+    save(joinpath(@__DIR__, "src", "submission_$name.png"), RainMaker.plot(rain_gauge))
 
     conv = maximum(rain_gauge.accumulated_rain_convection) + maximum(rain_gauge.accumulated_snow_convection)
     snow = maximum(rain_gauge.accumulated_snow_large_scale) + maximum(rain_gauge.accumulated_snow_convection)

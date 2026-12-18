@@ -11,7 +11,7 @@ Southern Ocean, while the summer is dry and windy.
 The RainMaker challenge starts a [SpeedyWeather.jl](https://github.com/SpeedyWeather/SpeedyWeather.jl)
 simulation on 1 January, in the middle of the dry season, and measures
 the precipitation (rain and snow) that falls in Cape Town (33.92˚S, 18.42˚E)
-over 30 days, of which the first 5 days are discarded as spin-up.
+over 30 days.
 Your task is to make it rain as much as possible in Cape Town
 by changing up to 20 parameters of the model's physics, see [Parameters](@ref).
 Everything else (resolution, location, start date, period) is fixed.
@@ -26,9 +26,8 @@ using SpeedyWeather, RainMaker
 parameters = (relative_humidity_threshold = 0.9, convection_time_scale = 2)
 rain_gauge = run_challenge(parameters)
 
-RainMaker.skip!(rain_gauge, RainMaker.SKIP_START)   # discard spin-up as in the challenge
-maximum_precipitation(rain_gauge)                   # total precipitation [mm]
-RainMaker.plot(rain_gauge, skip = RainMaker.SKIP_START)
+maximum_precipitation(rain_gauge)   # total precipitation [mm]
+RainMaker.plot(rain_gauge)
 ```
 
 To look at the model in more detail, e.g. to plot precipitation globally,
@@ -119,7 +118,6 @@ RainMaker.PARAMETERS
 RainMaker.LOCATION
 RainMaker.RESOLUTION
 RainMaker.PERIOD
-RainMaker.SKIP_START
 RainMaker.rainmaker_model
 RainMaker.run_challenge
 RainMaker.all_parameters

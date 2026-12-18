@@ -26,4 +26,4 @@ Try it locally first with `run_challenge(parameters)` as in [Try it out](@ref).
 
 1. Only the parameters in [Parameters](@ref) can be changed, within their allowed range.
 2. The simulation must remain stable over the 30-day period.
-3. The total precipitation measured in Cape Town after the 5-day spin-up is what counts.
+3. The total precipitation measured in Cape Town over the 30 days is what counts.
