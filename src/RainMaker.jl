@@ -7,5 +7,6 @@ using Printf
 using CairoMakie
 
 include("rain_gauge.jl")
+include("challenge.jl")
 
 end

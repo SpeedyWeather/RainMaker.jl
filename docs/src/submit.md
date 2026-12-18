@@ -1,32 +1,29 @@
 # Submit to the RainMaker challenge
 
-The easiest is to have a look a existing submissions listed in
-[List of submissions](@ref) and get some inspirations what else
-to change from [RainMaker instructions](@ref). Submit by creating
-a pull request adding a julia script `file_name.jl` in the folder
-`/submissions` of the repository. This script contains your SpeedyWeather
-model setup including instructions to run the model so
-that the [RainGauge](@ref) records for 20 days for a 20-day challenge.
+Submit by creating a pull request that adds a julia script `file_name.jl`
+to the folder `/submissions` of the repository. It contains exactly three things
 
-After executing this script there needs
-to be in the global scope of that script the following variables defined
+```julia
+author = "Kermit the Frog"
+description = "rainy convection"    # a few words describing your setup
+parameters = (
+    convection_relative_humidity = 0.9,
+    convection_time_scale = 2,
+)
+```
 
-- a `rain_gauge::RainGauge` having measured precipitation
-- an `author::String`, e.g. `author = "Kermit the Frog"`
-- a `description::String` describing your model setup in a few words, e.g. `description = "No orography"`
+- `author::String`, your name
+- `description::String`, a few words, used in the [List of submissions](@ref) and the [Leaderboard](@ref)
+- `parameters::NamedTuple`, the parameters you change, see [Parameters](@ref) for names and allowed ranges.
+  Parameters not listed keep their default values. For a single parameter
+  don't forget the trailing comma `(co2 = 500,)` so that it's a `NamedTuple`.
 
-with those *exact* variable names. You can define anything else you want,
-e.g. `rain_gauge2` but only `rain_gauge` would be used to evaluate your
-submission to the challenge.
-The rain gauge `rain_gauge` needs to be added to a SpeedyWeather simulation
-as outlined in [Adding RainGauge as callback](@ref).
-The `author` and `description` strings are used in the [List of submissions](@ref) and
-the [Leaderboard](@ref).
+The documentation then runs the challenge with your parameters
+(see [`run_challenge`](@ref)) and ranks your submission.
+Try it locally first with `run_challenge(parameters)` as in [Try it out](@ref).
 
 ## Rules
 
-1. All precipitation measured by the rain gauge has to be simulated by SpeedyWeather over a 20-day period.
-2. The rain gauge must be placed at the agreed longitude and latitude coordinates.
-3. No changes to the following physics inside SpeedyWeather: Large-scale condensation, convection, surface evaporation, or radiation.
-4. Sea and land surface temperatures cannot exceed 305K anywhere during the simulation.
-5. The simulation must remain stable over the 20-day period.
+1. Only the parameters in [Parameters](@ref) can be changed, within their allowed range.
+2. The simulation must remain stable over the 30-day period.
+3. The total precipitation measured in Cape Town over the 30 days is what counts.

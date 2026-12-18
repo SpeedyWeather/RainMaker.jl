@@ -16,7 +16,7 @@ with `lond` (0...360˚E, -180...180˚E also work) and `latd` (-90...90˚N)`
 using SpeedyWeather, RainMaker
 
 spectral_grid = SpectralGrid()  # default resolution
-rain_gauge = RainGauge(spectral_grid, lond=358.75, latd=51.75)
+rain_gauge = RainGauge(spectral_grid, lond=18.42, latd=-33.92)
 ```
 
 (also see `?RainGauge` for more information). The `measurement_counter`
@@ -260,7 +260,7 @@ of a simulation. Let us illustrate this
 model = PrimitiveWetModel(spectral_grid)
 
 # add one rain gauge the measures the whole simulation
-rain_gauge_from_beginning  = RainGauge(spectral_grid, lond=-1.25, latd=51.75)
+rain_gauge_from_beginning  = RainGauge(spectral_grid, lond=18.42, latd=-33.92)
 add!(model, rain_gauge_from_beginning)
 
 simulation = initialize!(model)
@@ -268,7 +268,7 @@ run!(simulation, period=Week(1))
 
 # add another rain gauge that only starts measuring
 # after that week we already simulated
-rain_gauge_after_spinup  = RainGauge(spectral_grid, lond=-1.25, latd=51.75)
+rain_gauge_after_spinup  = RainGauge(spectral_grid, lond=18.42, latd=-33.92)
 add!(model, rain_gauge_after_spinup)
 run!(simulation, period=Day(10))
 
@@ -293,6 +293,7 @@ As you can see their clocks differ and so does the measured precipitation!
 
 ```@autodocs
 Modules = [RainMaker]
+Pages = ["rain_gauge.jl"]
 ```
 
 

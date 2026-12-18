@@ -51,3 +51,5 @@ settings.json
 # automatically generated at build time
 docs/src/submissions.md
 docs/src/leaderboard.md
+docs/src/parameters.md
+docs/src/submission_*.png

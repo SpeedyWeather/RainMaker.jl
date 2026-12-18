@@ -6,7 +6,9 @@ CurrentModule = RainMaker
 
 Documentation for [RainMaker](https://github.com/SpeedyWeather/RainMaker.jl),
 a repository to measure precipitation inside a
-[SpeedyWeather.jl](https://github.com/SpeedyWeather/SpeedyWeather.jl) simulation.
+[SpeedyWeather.jl](https://github.com/SpeedyWeather/SpeedyWeather.jl) simulation
+and the RainMaker challenge: make it rain in Cape Town, South Africa, in the middle
+of the dry season by changing 20 parameters of the model's physics.
 
 
 Contents
@@ -15,6 +17,7 @@ Contents
 - [New to Julia?](@ref)
 - [RainGauge](@ref)
 - [RainMaker instructions](@ref)
+- [Parameters](@ref)
 - [Submit to the RainMaker challenge](@ref)
 - [RainMaker leaderboard](@ref)
 - [List of submissions](@ref)
