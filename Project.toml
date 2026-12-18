@@ -1,6 +1,6 @@
 name = "RainMaker"
 uuid = "ce1e5628-4095-449b-8858-623a1e420393"
-version = "0.3.0"
+version = "0.4.0"
 authors = ["Milan Klöwer <milankloewer@gmx.de> and contributors"]
 
 [deps]

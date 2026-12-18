@@ -5,13 +5,13 @@
 
 A repository for the atmospheric general circulation model
 [SpeedyWeather.jl](https://github.com/SpeedyWeather/SpeedyWeather.jl)
-to measure and document precipitation at a given location.
-In particular, this repository contains functions and a documentation
-to show off and rank model setups that make it rain as much
-as possible at a certain location (e.g. UK) within a certain period.
-New model setups can be submitted and are automatically evaluated
-and ranked in the documentation to create a leader board
-for the most successful *rainmaker*.
+to measure and document precipitation at a given location, and the
+*RainMaker challenge*: make it rain as much as possible in
+**Cape Town, South Africa**, in the middle of its dry summer season,
+by changing up to 20 parameters of the model's physics
+(condensation, convection, boundary layer, surface fluxes, radiation, ...).
+Submissions are automatically evaluated and ranked in the documentation
+to create a leader board for the most successful *rainmaker*.
 
 ## Measuring precipitation with `RainGauge`
 
@@ -27,7 +27,7 @@ spectral_grid = SpectralGrid(truncation=32, nlayers=8)
 model = PrimitiveWetModel(spectral_grid)
 
 # add the rain gauge as callback
-rain_gauge = RainGauge(spectral_grid, lond=-1.25, latd=51.75)
+rain_gauge = RainGauge(spectral_grid, lond=18.42, latd=-33.92)   # Cape Town
 add!(model, rain_gauge)
 
 # run the simulation
@@ -44,25 +44,31 @@ which will produce a [Makie.jl](https://github.com/MakieOrg/Makie.jl) plot
 
 ## The RainMaker challenge
 
-New to SpeedyWeather? Read the [instructions](https://speedyweather.github.io/RainMaker.jl/dev/instructions/)
-to know which knobs you could change in SpeedyWeather in order to make it rain more or less.
-While the most successful rainmaker probably requires a combination of several knobs this
-is a good starting point.
+In 2018 Cape Town came close to "Day Zero", the day the city's taps would have run dry.
+The RainMaker challenge starts a SpeedyWeather simulation on 1 January, in Cape Town's dry season,
+and measures precipitation in Cape Town (33.92˚S, 18.42˚E) over 20 days (the first 5 days are spin-up).
+Read the [instructions](https://speedyweather.github.io/RainMaker.jl/dev/instructions/) for
+how the [20 parameters](https://speedyweather.github.io/RainMaker.jl/dev/parameters/) may affect precipitation
+and try them out with
+
+```julia
+using SpeedyWeather, RainMaker
+rain_gauge = run_challenge((relative_humidity_threshold = 0.9, convection_time_scale = 2))
+```
 
 ## Submit to the RainMaker challenge
 
-Create a pull request with a julia script `some_file_name.jl` to be placed
-in the folder `/submissions`. After execution, there needs
-to be in the global scope of that script the following variables defined
+Create a pull request with a julia script `some_file_name.jl` in the folder `/submissions` containing
 
-- a `rain_gauge::RainGauge` having measured precipitation of a SpeedyWeather.jl simulation
-- an `author::String`, e.g. `author = "Kermit the Frog"`
-- a `description::String` describing your model setup in a few words (<6 probably), e.g. `description = "3000m mountain in the atlantic"` or `"300K aquaplanet"`.
+```julia
+author = "Kermit the Frog"
+description = "rainy convection"     # a few words
+parameters = (convection_relative_humidity = 0.9, convection_time_scale = 2)
+```
 
-See 
-[Submit to the RainMaker challenge](https://speedyweather.github.io/RainMaker.jl/dev/submit/#Submit-to-the-RainMaker-challenge)
-and [Rules](https://speedyweather.github.io/RainMaker.jl/dev/submit/#Rules)
-in the documentation for more details.
+Parameters not listed keep their default values. See
+[Submit to the RainMaker challenge](https://speedyweather.github.io/RainMaker.jl/dev/submit/)
+and its [Rules](https://speedyweather.github.io/RainMaker.jl/dev/submit/#Rules) for details.
 
 ## Leader board
 
@@ -87,5 +93,5 @@ Alternatively, you can do `using Pkg; Pkg.add(["SpeedyWeather", "RainMaker"])`
 to import the package manager `Pkg` and then to add the `RainMaker` and `SpeedyWeather` package.
 You can install just RainMaker and SpeedyWeather will be installed automatically,
 but in most cases you need SpeedyWeather explicitly anyway.
-RainMaker.jl v0.3 is compatible with SpeedyWeather.jl v0.26, for older versions of
+RainMaker.jl v0.3 and v0.4 are compatible with SpeedyWeather.jl v0.26, for older versions of
 SpeedyWeather use RainMaker.jl v0.2 (SpeedyWeather v0.16).

@@ -96,4 +96,29 @@ using Test
         @test rain_gauge.measurement_counter > 0
         @test maximum_precipitation(rain_gauge) == 0
     end
+    @testset "RainMaker challenge parameters" begin
+        # defaults filled in, provided values kept
+        p = RainMaker.all_parameters((co2 = 500,))
+        @test length(p) == length(PARAMETERS) == 20
+        @test p.co2 == 500
+        @test p.relative_humidity_threshold == 0.95
+
+        # unknown and out-of-range parameters are rejected
+        @test_throws ArgumentError RainMaker.all_parameters((foo = 1,))
+        @test_throws ArgumentError RainMaker.all_parameters((co2 = 1e5,))
+
+        # defaults within their ranges
+        @test all(p -> p.min <= p.default <= p.max, PARAMETERS)
+
+        # parameters end up in the model
+        model, rain_gauge = rainmaker_model((rotation = 6e-5, convection_time_scale = 2, cloud_albedo = 0.3))
+        @test model.planet.rotation ≈ 6e-5
+        @test model.convection.time_scale == Second(7200)
+        @test model.radiation.shortwave.clouds.cloud_albedo ≈ 0.3
+        @test rain_gauge.latd ≈ LOCATION.latd
+
+        # short run
+        rain_gauge = run_challenge((relative_humidity_threshold = 0.9,), period = Day(1))
+        @test rain_gauge.measurement_counter > 0
+    end
 end
