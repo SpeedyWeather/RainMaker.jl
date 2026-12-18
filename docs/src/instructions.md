@@ -47,10 +47,10 @@ the resolution of a simulation
 
 ```@example instructions
 using SpeedyWeather
-spectral_grid =  SpectralGrid(truncation=42)
+spectral_grid =  SpectralGrid(truncation=43)
 ```
 
-Now change `truncation` (e.g. 32, 42, 64, 96, 128) and check what happens to
+Now change `truncation` (e.g. 32, 43, 64, 96, 128) and check what happens to
 precipitation when you run a simulation at that resolution. You can also change
 the number of vertical layers with the keyword argument `nlayers`, e.g.
 
@@ -68,7 +68,7 @@ Try to find out more generally, with changing `truncation` and `nlayers`
 
 Bonus question
 
-- Why 32, 42, 64, ... as given above? For more details see [Available horizontal resolutions](https://speedyweather.github.io/SpeedyWeather.jl/dev/spectral_transform/#Available-horizontal-resolutions) and [Matching spectral and grid resolution](https://speedyweather.github.io/SpeedyWeather.jl/dev/grids/#Matching-spectral-and-grid-resolution)
+- Why 32, 43, 64, ... as given above? For more details see [Available horizontal resolutions](https://speedyweather.github.io/SpeedyWeather.jl/dev/spectral_transform/#Available-horizontal-resolutions) and [Matching spectral and grid resolution](https://speedyweather.github.io/SpeedyWeather.jl/dev/grids/#Matching-spectral-and-grid-resolution)
 - How are the vertical layers spaced? Check `spectral_grid.vertical_coordinates` and read on [Sigma coordinates](https://speedyweather.github.io/SpeedyWeather.jl/dev/primitiveequation/#Sigma-coordinates)
 
 
