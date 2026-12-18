@@ -205,7 +205,7 @@ For example, we could flood the southern hemisphere with
 # this will be automatically clamped back into [0, 1]
 set!(model, land_sea_mask=(λ, φ) -> φ < 0 ? -1 : 0, add=true)
 
-heatmap(model.land_sea_mask.mask, title="Land-sea mask with a southern hemisphere ocean")
+heatmap(model.land_sea_mask.land_fraction, title="Land-sea mask with a southern hemisphere ocean")
 save("sh_ocean.png", ans) # hide
 nothing # hide
 ```

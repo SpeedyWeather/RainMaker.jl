@@ -138,7 +138,7 @@ function reset!(gauge::RainGauge)
 end
 
 """$(TYPEDSIGNATURES)
-Interpolate the precipitation rate `name` [m/s] (e.g. `:rain_rate_large_scale`)
+Interpolate the precipitation rate `name` in m/s, e.g. `:rain_rate_large_scale`,
 from `vars.parameterizations` onto the location of `gauge`. Returns 0 if the model
 does not define that variable, e.g. a dry model without large-scale condensation
 or convection."""
